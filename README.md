@@ -13,10 +13,20 @@
 
 ## Estructura del Repositorio
 ```text
-├── prototipo_ciudadano.py      # Código fuente principal (ER + Módulo 10, AFD, GLC y unittest)
-├── prototipo_ciudadano.ipynb   # Cuaderno ejecutable de Google Colab con salidas
-├── 1_placa_AFD.jff             # Autómata de placa vehicular (JFLAP 7.1)
-├── 2_celular_AFD.jff           # Autómata de teléfono celular (JFLAP 7.1)
-├── 3_proceso_AFD.jff           # AFD del ciclo de vida del trámite (JFLAP 7.1)
-├── 4_registro_GLC.jff          # Gramática Libre de Contexto JSON anidado (JFLAP 7.1)
-└── README.md                   # Documentación del proyecto
+├── prototipo_ciudadano/
+│   ├── prototipo_ciudadano.py      # Código fuente principal (ER + Módulo 10, AFD, GLC y unittest)
+│   └── prototipo_ciudadano.ipynb   # Cuaderno ejecutable de Google Colab con salidas
+├── Archivos jff/
+│   ├── 1_afd_placa_min.jff         # AFD mínimo de la placa vehicular (JFLAP 7.1)
+│   ├── 2_afd_celular_min.jff       # AFD mínimo del teléfono celular (JFLAP 7.1)
+│   ├── 3_afd_estados.jff           # AFD del ciclo de vida del trámite (JFLAP 7.1)
+│   ├── 4_registro_GLC.jff          # Gramática libre de contexto del registro JSON anidado (JFLAP 7.1)
+│   └── *.png                       # Capturas de cada modelo en JFLAP
+└── README.md                       # Documentación del proyecto
+```
+
+## Ejecución
+```bash
+python prototipo_ciudadano/prototipo_ciudadano.py
+```
+El script muestra la demostración por niveles y ejecuta las 4 pruebas unitarias.
