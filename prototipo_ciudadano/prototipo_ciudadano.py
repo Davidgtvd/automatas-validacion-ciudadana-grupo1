@@ -25,7 +25,11 @@ ER = {
 
 
 def validar_modulo_10(cedula: str) -> bool:
-    """Resuelve la restricción NO regular: dígito verificador Módulo 10 (Sección 2.3)."""
+    """Verifica el dígito verificador Módulo 10 (Sección 2.3).
+
+    Es un lenguaje finito (y por tanto regular), pero expresarlo como ER no es
+    práctico, por eso se resuelve con una operación aritmética.
+    """
     if not re.fullmatch(ER["cedula"], cedula):
         return False
     coeficientes = [2, 1, 2, 1, 2, 1, 2, 1, 2]
@@ -49,18 +53,19 @@ def validar_dato(tipo: str, valor: str, verificar_mod10: bool = False) -> bool:
 
 
 # Conjuntos de prueba completos (10 válidos y 10 inválidos por cada ER - Tablas 1 a 4)
+# Las cédulas válidas cumplen la ER y el Módulo 10.
 PRUEBAS_ER = {
     "cedula": (
         [
             "1104680135",
-            "0102345671",
-            "2456789012",
+            "0102345675",
+            "2456789011",
             "3012345678",
             "1710034065",
-            "0923456789",
-            "1900123456",
-            "0703456782",
-            "1804567893",
+            "0923456784",
+            "1900123454",
+            "0703456780",
+            "1804567897",
             "0605123454",
         ],
         [
@@ -73,7 +78,7 @@ PRUEBAS_ER = {
             "110468013A",
             "11046801-5",
             " 1104680135",
-            "1104.68013",
+            "1104680136",  # cumple la ER, pero falla el Módulo 10
         ],
     ),
     "celular": (
@@ -276,27 +281,33 @@ class TestPrototipoCiudadano(unittest.TestCase):
 
     def test_1_nivel_lexico_80_casos(self):
         for tipo, (validos, invalidos) in PRUEBAS_ER.items():
+            mod10 = tipo == "cedula"
             for v in validos:
                 self.assertTrue(
-                    validar_dato(tipo, v), f"Debió aceptar {tipo}: '{v}'"
+                    validar_dato(tipo, v, verificar_mod10=mod10),
+                    f"Debió aceptar {tipo}: '{v}'",
                 )
             for inv in invalidos:
                 self.assertFalse(
-                    validar_dato(tipo, inv), f"Debió rechazar {tipo}: '{inv}'"
+                    validar_dato(tipo, inv, verificar_mod10=mod10),
+                    f"Debió rechazar {tipo}: '{inv}'",
                 )
 
-    def test_2_restriccion_no_regular_modulo_10(self):
+    def test_2_restriccion_modulo_10(self):
         # 1104680135 cumple formato y dígito verificador Módulo 10
         self.assertTrue(
             validar_dato("cedula", "1104680135", verificar_mod10=True)
         )
-        # 2456789012 cumple la ER (formato), pero falla el dígito verificador Módulo 10
+        # 1104680136 cumple la ER (formato), pero falla el dígito verificador Módulo 10
         self.assertTrue(
-            validar_dato("cedula", "2456789012", verificar_mod10=False)
+            validar_dato("cedula", "1104680136", verificar_mod10=False)
         )
         self.assertFalse(
-            validar_dato("cedula", "2456789012", verificar_mod10=True)
+            validar_dato("cedula", "1104680136", verificar_mod10=True)
         )
+        # Todas las cédulas válidas de la Tabla 1 cumplen el Módulo 10
+        for c in PRUEBAS_ER["cedula"][0]:
+            self.assertTrue(validar_modulo_10(c), f"Falla Módulo 10: {c}")
 
     def test_3_nivel_estados_8_secuencias_jflap(self):
         for seq in ["v", "r", "ocv", "ocr", "ococv"]:
