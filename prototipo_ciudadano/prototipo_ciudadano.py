@@ -261,7 +261,7 @@ def construir_arbol(pasos: list) -> dict:
     """Construye el árbol de derivación siguiendo las producciones aplicadas."""
     raiz = {"s": pasos[0][0], "h": []}
     pendientes = [raiz]
-    for var, cuerpo in pasos[1:]:
+    for _, (var, cuerpo) in pasos[1:]:
         nodo = pendientes.pop(0)
         nodo["h"] = [{"s": s, "h": []} for s in cuerpo] or [{"s": "ε", "h": []}]
         pendientes = [h for h in nodo["h"] if es_variable(h["s"])] + pendientes
